@@ -1,0 +1,64 @@
+<html>
+    <body>
+        
+        <h2>
+            javascript async and asychnorous
+        </h2>
+        <p id="result"></p>
+
+<p id="result1"></p>
+
+
+
+        <script>
+
+            function display(some){
+
+            document.getElementById("result").innerHTML=some;    
+            }
+
+            async function sum(a,b) {
+              
+                var sum = await a + b;
+                display(sum);
+            }
+            let mypromise = new Promise(function(myresolve, myreject) {
+
+                let x = 18
+                if (x ==0) {
+                    myresolve("OK");
+
+                }else{
+                    myreject("error");
+
+                }
+            });
+
+            mypromise.then(
+
+            function (value) {sum(18,8)},
+            function (error) {sum(error)}
+            );
+
+            
+        </script>
+
+  <script>
+
+            function myDisplayer(value) {
+
+              document.getElementById("result1").innerHTML=value;
+
+            }
+
+            function cal(num1,num2,my){
+
+               let sum = num1 + num2 
+               my( sum)
+
+            }
+cal(10,50,myDisplayer);
+         </script>
+
+    </body>
+</html>
